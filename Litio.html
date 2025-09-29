@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Litio - Elementos Químicos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; text-align: center; margin: 0; padding: 0; }
+    header { background: #1e90ff; color: white; padding: 20px; }
+    header p { margin: 5px 0; }
+    .actividad { background: white; margin: 20px auto; padding: 20px; max-width: 400px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; background: #1e90ff; color: white; font-weight: bold; }
+    button:hover { background: #005ecb; }
+    footer { margin-top: 30px; padding: 10px 0; background: #333; color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Litio (Li)</h1>
+    <p>Número atómico: 3</p>
+    <p>Dato curioso: Se usa en baterías recargables de celulares y autos eléctricos 🔋</p>
+  </header>
+
+  <main>
+    <section class="actividad">
+      <h2>Actividad: Quiz rápido</h2>
+      <p id="pregunta">¿Cuál es el número atómico del Litio?</p>
+      <div id="opciones">
+        <button onclick="checkAnswer(3)">3</button>
+        <button onclick="checkAnswer(7)">7</button>
+        <button onclick="checkAnswer(11)">11</button>
+      </div>
+      <p id="resultado"></p>
+      <p id="puntuacion"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Tabla Periodica Equipo 1</p>
+  </footer>
+
+  <script>
+    const quiz = [
+      { pregunta: "¿Cuál es el número atómico del Litio?", opciones: [3, 7, 11], correcta: 3 },
+      { pregunta: "¿Cuál es el símbolo químico del Litio?", opciones: ["Li", "La", "Lt"], correcta: "Li" },
+      { pregunta: "¿En qué se utiliza comúnmente el Litio?", opciones: ["Baterías recargables", "Combustible para autos", "Vidrio"], correcta: "Baterías recargables" },
+      { pregunta: "¿El Litio es un metal alcalino?", opciones: ["Sí", "No", "A veces"], correcta: "Sí" }
+    ];
+
+    let currentQuestion = 0;
+    let correctas = 0;
+    let incorrectas = 0;
+
+    function loadQuestion() {
+      const q = quiz[currentQuestion];
+      document.getElementById('pregunta').textContent = q.pregunta;
+      const opcionesDiv = document.getElementById('opciones');
+      opcionesDiv.innerHTML = '';
+      q.opciones.forEach(opcion => {
+        const btn = document.createElement('button');
+        btn.textContent = opcion;
+        btn.onclick = () => checkAnswer(opcion);
+        opcionesDiv.appendChild(btn);
+      });
+      document.getElementById('resultado').textContent = '';
+      document.getElementById('puntuacion').textContent = `Correctas: ${correctas} | Incorrectas: ${incorrectas}`;
+    }
+
+    function checkAnswer(answer) {
+      const resultado = document.getElementById('resultado');
+      const correcta = quiz[currentQuestion].correcta;
+      if(answer === correcta) {
+        resultado.textContent = "¡Correcto! 🎉";
+        resultado.style.color = "green";
+        correctas++;
+      } else {
+        resultado.textContent = "Intenta de nuevo 😅";
+        resultado.style.color = "red";
+        incorrectas++;
+      }
+
+      document.getElementById('puntuacion').textContent = `Correctas: ${correctas} | Incorrectas: ${incorrectas}`;
+
+      // Avanzar a la siguiente pregunta después de 1 segundo
+      setTimeout(() => {
+        currentQuestion++;
+        if(currentQuestion < quiz.length) {
+          loadQuestion();
+        } else {
+          document.getElementById('pregunta').textContent = "¡Has completado el quiz! ✅";
+          document.getElementById('opciones').innerHTML = '';
+          resultado.textContent = '';
+          document.getElementById('puntuacion').textContent = `Resultados finales - Correctas: ${correctas} | Incorrectas: ${incorrectas}`;
+        }
+      }, 1000);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+
